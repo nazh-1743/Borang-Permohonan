@@ -13,18 +13,18 @@ if (isset($_GET['papar'])) {
 
     if ($_GET['papar'] == 'session') {
 
-        $data = $_SESSION['permohonan'] ?? [];
+        $data = $_SESSION['pelajar'] ?? [];
 
     } elseif ($_GET['papar'] == 'cookies') {
 
-        $cookieData = $_COOKIE['permohonan'] ?? '';
+        $cookieData = $_COOKIE['pelajar'] ?? '';
 
         $data = json_decode(rawurldecode($cookieData), true) ?? [];
 
     } elseif ($_GET['papar'] == 'mysql') {
 
         $result = $conn->query(
-            "SELECT * FROM permohonan WHERE id = 1"
+            "SELECT * FROM pelajar WHERE id = 1"
         );
 
         if ($result && $result->num_rows > 0) {

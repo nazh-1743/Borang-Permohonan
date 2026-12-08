@@ -25,8 +25,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($matrik == '') {
         $errors['matrik'] = "Nombor matrik wajib diisi.";
-    } elseif (!preg_match('/^[0-9]{8}$/', $matrik)) {
-        $errors['matrik'] = "Nombor matrik mesti mengandungi 8 digit nombor.";
     }
 
     if ($kelas == '') {
@@ -60,35 +58,77 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         
     ];
 
-// Session
-$_SESSION['nama'] = $nama;
-$_SESSION['matrik'] = $matrik;
-$_SESSION['kelas'] = $kelas;
-$_SESSION['email'] = $email;
+    $data = [
+        'nama' => $nama,
+        'matrik' => $matrik,
+        'kelas' => $kelas,
+        'email' => $email
+    ];
 
-// Cookies
-setcookie("nama", $nama, time() + 300, "/");
-setcookie("matrik", $matrik, time() + 300, "/");
-setcookie("kelas", $kelas, time() + 300, "/");
-setcookie("email", $email, time() + 300, "/");
+    $_SESSION['pelajar'] = $data;
 
-$conn = new mysqli("localhost", "root", "", "fasa1");
+    setcookie(
+        "pelajar",
+        rawurlencode(json_encode($data)),
+        time() + 120,
+        "/"
+    );
 
-$sql = "INSERT INTO permohonan (id, nama, nokp, email)
-VALUES (1, ?, ?, ?)
-ON DUPLICATE KEY UPDATE
-nama = VALUES(nama),
-nokp = VALUES(nokp),
-email = VALUES(email)";
+    $check = $conn->query(
+        "SELECT id FROM pelajar WHERE id = 1"
+    );
 
-$stmt = $conn->prepare($sql);
+    if (!$check) {
+        die("SQL Error: " . $conn->error);
+    }
 
-$stmt->bind_param("sss", $nama, $nokp, $email);
+    if ($check->num_rows > 0) {
 
-$stmt->execute();
+        $stmt = $conn->prepare("
+            UPDATE pelajar SET
+            nama = ?,
+            matrik = ?,
+            kelas = ?,
+            email = ?
+            WHERE id = 1
+        ");
 
-$stmt->close();
-$conn->close();
+    } else {
 
-header("Location: index.php");
-exit();
+        $stmt = $conn->prepare("
+            INSERT INTO pelajar
+            (id, nama, matrik, kelas, email)
+            VALUES (1, ?, ?, ?, ?)
+        ");
+    }
+
+    if (!$stmt) {
+        die("Prepare Error: " . $conn->error);
+    }
+
+    $stmt->bind_param(
+        "ssss",
+        $nama,
+        $matrik,
+        $kelas,
+        $email
+    );
+
+    if (!$stmt->execute()) {
+        die("Save Error: " . $stmt->error);
+    }
+
+    $stmt->close();
+    $conn->close();
+
+    header("Location: index.php");
+    exit();
+
+} else {
+
+    $conn->close();
+
+    header("Location: index.php");
+    exit();
+}
+?>
