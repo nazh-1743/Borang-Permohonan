@@ -13,3 +13,9 @@ $_SESSION['matrik'] = $matrik;
 $_SESSION['kelas'] = $kelas;
 $_SESSION['email'] = $email;
 
+// Cookies
+setcookie("nama", $nama, time() + 86400, "/");
+setcookie("matrik", $matrik, time() + 86400, "/");
+setcookie("kelas", $kelas, time() + 86400, "/");
+setcookie("email", $email, time() + 86400, "/");
+
