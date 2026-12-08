@@ -36,17 +36,21 @@ $email = $_SESSION['email'] ?? "";
 
 <form action="proses.php" method="POST">
 
-    Nama:
-    <input type="text" name="nama" class="form-control" value="<?= htmlspecialchars($nama) ?>">
+    <label class="form-label">Nama:<span class="text-danger">*</span></label>
+    <input type="text" name="nama" class="form-control" value="<?= htmlspecialchars($nama ?? '') ?>">
+    <small class="text-danger"><?=$ralat['nama'] ?? ''?></small>
 
-    No Matrik:
-    <input type="text" name="matrik" class="form-control" value="<?= htmlspecialchars($matrik) ?>">
+    <label class="form-label">No Matrik:<span class="text-danger">*</span></label>
+    <input type="text" name="matrik" class="form-control" value="<?= htmlspecialchars($matrik ?? '') ?>">
+    <small class="text-danger"><?=$ralat['matrik'] ?? ''?></small>
 
-    Kelas:
-    <input type="text" name="kelas" class="form-control" value="<?= htmlspecialchars($kelas) ?>">
+    <label class="form-label">Kelas:<span class="text-danger">*</span></label>
+    <input type="text" name="kelas" class="form-control" value="<?= htmlspecialchars($kelas ?? '') ?>">
+    <small class="text-danger"><?=$ralat['kelas'] ?? ''?></small>
 
-    Email:
-    <input type="email" name="email" class="form-control" value="<?= htmlspecialchars($email) ?>">
+    <label class="form-label">Email:<span class="text-danger">*</span></label>
+    <input type="email" name="email" class="form-control" value="<?= htmlspecialchars($email ?? '') ?>">
+    <small class="text-danger"><?=$ralat['email'] ?? ''?></small>
 
     <br>
     <button type="submit" class="btn btn-primary">Submit</button>
