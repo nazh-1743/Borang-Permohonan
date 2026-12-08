@@ -19,3 +19,15 @@ setcookie("matrik", $matrik, time() + 86400, "/");
 setcookie("kelas", $kelas, time() + 86400, "/");
 setcookie("email", $email, time() + 86400, "/");
 
+// MySQL
+$conn = new mysqli("localhost", "root", "", "fasa1");
+
+$sql = "INSERT INTO pelajar (nama, matrik, kelas, email)
+VALUES ('$nama', '$matrik', '$kelas', '$email')";
+
+$conn->query($sql);
+
+$conn->close();
+
+header("Location: index.php");
+?>
