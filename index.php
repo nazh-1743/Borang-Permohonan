@@ -16,6 +16,22 @@ $email = $_SESSION['email'] ?? "";
 
 <body class="container mt-5">
 
+<div class="d-flex justify-content-end mb-4">
+
+            <a href="index.php?papar=session" class="btn btn-primary">
+                Session
+            </a>
+
+            <a href="index.php?papar=cookies" class="btn btn-success">
+                Cookies
+            </a>
+
+            <a href="index.php?papar=mysql" class="btn btn-warning">
+                MySQL
+            </a>
+
+    </div>
+
 <h2>Borang Maklumat Pelajar</h2>
 
 <form action="proses.php" method="POST">
