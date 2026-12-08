@@ -17,42 +17,48 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $errors = [];
 
-$ralat = [];
+    if ($nama == '') {
+        $errors['nama'] = "Nama penuh wajib diisi.";
+    } elseif (preg_match('/[0-9]/', $nama)) {
+        $errors['nama'] = "Nama tidak boleh mengandungi nombor.";
+    }
 
-if ($nama == "") {
-    $ralat['nama'] = "Sila isi nama";
-}
+    if ($matrik == '') {
+        $errors['matrik'] = "Nombor matrik wajib diisi.";
+    } elseif (!preg_match('/^[0-9]{8}$/', $matrik)) {
+        $errors['matrik'] = "Nombor matrik mesti mengandungi 8 digit nombor.";
+    }
 
-if ($matrik == "") {
-    $ralat['matrik'] = "Sila isi nombor matrik";
-}
+    if ($kelas == '') {
+        $errors['kelas'] = "Kelas wajib diisi.";
+    }
+    
+    if ($email == '') {
+        $errors['email'] = "E-mel wajib diisi.";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors['email'] = "Format e-mel tidak sah.";
+    }
 
-if ($kelas == "") {
-    $ralat['kelas'] = "Sila isi kelas";
-}
 
-if ($email == "") {
-    $ralat['email'] = "Sila isi email";
-}
-elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $ralat['email'] = "Email tidak lengkap";
-} 
 
-if (!empty($ralat)) {
+    if (!empty($errors)) {
 
-    $_SESSION['ralat'] = $ralat;
+        $_SESSION['errors'] = $errors;
+        $_SESSION['old'] = $_POST;
 
-    $_SESSION['lama'] = [
+        $conn->close();
+
+        header("Location: index.php");
+        exit();
+    }
+
+    $data = [
         'nama' => $nama,
         'matrik' => $matrik,
         'kelas' => $kelas,
         'email' => $email
+        
     ];
-
-    header("Location: index.php");
-    exit();
-}
-
 
 // Session
 $_SESSION['nama'] = $nama;
