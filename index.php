@@ -1,10 +1,44 @@
 <?php
 session_start();
 
-$nama = $_SESSION['nama'] ?? "";
-$matrik = $_SESSION['matrik'] ?? "";
-$kelas = $_SESSION['kelas'] ?? "";
-$email = $_SESSION['email'] ?? "";
+$conn = new mysqli("localhost", "root", "", "fasa1");
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+$data = [];
+
+if (isset($_GET['papar'])) {
+
+    if ($_GET['papar'] == 'session') {
+
+        $data = $_SESSION['permohonan'] ?? [];
+
+    } elseif ($_GET['papar'] == 'cookies') {
+
+        $cookieData = $_COOKIE['permohonan'] ?? '';
+
+        $data = json_decode(rawurldecode($cookieData), true) ?? [];
+
+    } elseif ($_GET['papar'] == 'mysql') {
+
+        $result = $conn->query(
+            "SELECT * FROM permohonan WHERE id = 1"
+        );
+
+        if ($result && $result->num_rows > 0) {
+            $data = $result->fetch_assoc();
+        }
+    }
+}
+
+$old = $_SESSION['old'] ?? [];
+unset($_SESSION['old']);
+
+$errors = $_SESSION['errors'] ?? [];
+unset($_SESSION['errors']);
+
 ?>
 
 <!DOCTYPE html>
@@ -36,21 +70,45 @@ $email = $_SESSION['email'] ?? "";
 
 <form action="proses.php" method="POST">
 
-    <label class="form-label">Nama:<span class="text-danger">*</span></label>
-    <input type="text" name="nama" class="form-control" value="<?= htmlspecialchars($nama ?? '') ?>">
-    <small class="text-danger"><?=$ralat['nama'] ?? ''?></small>
+ <div class="mb-3">
+            <label class="form-label">Nama Penuh<span class="text-danger">*</span></label>
+            <input type="text" name="nama" class="form-control" 
+            value="<?php echo htmlspecialchars($old['nama'] ?? $data['nama'] ?? ''); ?>">
 
-    <label class="form-label">No Matrik:<span class="text-danger">*</span></label>
-    <input type="text" name="matrik" class="form-control" value="<?= htmlspecialchars($matrik ?? '') ?>">
-    <small class="text-danger"><?=$ralat['matrik'] ?? ''?></small>
+            <div class="text-danger small">
+                <?php echo htmlspecialchars($errors['nama'] ?? ''); ?>
+            </div>
+</div>
 
-    <label class="form-label">Kelas:<span class="text-danger">*</span></label>
-    <input type="text" name="kelas" class="form-control" value="<?= htmlspecialchars($kelas ?? '') ?>">
-    <small class="text-danger"><?=$ralat['kelas'] ?? ''?></small>
+ <div class="mb-3">
+            <label class="form-label">No Matrik<span class="text-danger">*</span></label>
+            <input type="text" name="matrik" class="form-control" 
+            value="<?php echo htmlspecialchars($old['matrik'] ?? $data['matrik'] ?? ''); ?>">
+    
+            <div class="text-danger small">
+                <?php echo htmlspecialchars($errors['matrik'] ?? ''); ?>
+            </div>
+</div>
 
-    <label class="form-label">Email:<span class="text-danger">*</span></label>
-    <input type="email" name="email" class="form-control" value="<?= htmlspecialchars($email ?? '') ?>">
-    <small class="text-danger"><?=$ralat['email'] ?? ''?></small>
+<div class="mb-3">
+            <label class="form-label">Kelas<span class="text-danger">*</span></label>
+            <input type="text" name="kelas" class="form-control" 
+            value="<?php echo htmlspecialchars($old['kelas'] ?? $data['kelas'] ?? ''); ?>">
+
+            <div class="text-danger small">
+                <?php echo htmlspecialchars($errors['kelas'] ?? ''); ?>
+            </div>
+</div>
+
+<div class="mb-3">
+            <label class="form-label">Email<span class="text-danger">*</span></label>
+            <input type="email" name="email" class="form-control" 
+            value="<?php echo htmlspecialchars($old['email'] ?? $data['email'] ?? ''); ?>">
+
+            <div class="text-danger small">
+                <?php echo htmlspecialchars($errors['email'] ?? ''); ?>
+            </div>
+</div>
 
     <br>
     <button type="submit" class="btn btn-primary">Submit</button>
