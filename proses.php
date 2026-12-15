@@ -1,4 +1,5 @@
 
+
 <?php
 session_start();
 
@@ -12,7 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $nama = $_POST['nama'] ?? '';
     $matrik = $_POST['matrik'] ?? '';
-    $kelas = $_POST['kelas'] ?? ''; 
+    $kelas = $_POST['kelas'] ?? '';
     $email = $_POST['email'] ?? '';
 
     $errors = [];
@@ -30,34 +31,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($kelas == '') {
         $errors['kelas'] = "Kelas wajib diisi.";
     }
-    
+
     if ($email == '') {
         $errors['email'] = "E-mel wajib diisi.";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors['email'] = "Format e-mel tidak sah.";
     }
 
+    // Validation Error
+    if (!empty($errors)) {
 
+        $_SESSION['errors'] = $errors;
+        $_SESSION['old'] = $_POST;
 
-  if (!empty($errors)) {
+        $conn->close();
 
-    $_SESSION['errors'] = $errors;
-    $_SESSION['old'] = $_POST;
+        header("Location: index.php");
+        exit();
+    }
 
-    $conn->close();
-
-    header("Location: index.php");
-    exit();
-}
-
-    $data = [
-        'nama' => $nama,
-        'matrik' => $matrik,
-        'kelas' => $kelas,
-        'email' => $email
-        
-    ];
-
+    // Store Data
     $data = [
         'nama' => $nama,
         'matrik' => $matrik,
@@ -65,8 +58,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         'email' => $email
     ];
 
+    // Session
     $_SESSION['pelajar'] = $data;
 
+    // Cookies
     setcookie(
         "pelajar",
         rawurlencode(json_encode($data)),
@@ -74,6 +69,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         "/"
     );
 
+    // Check MySQL
     $check = $conn->query(
         "SELECT id FROM pelajar WHERE id = 1"
     );
@@ -121,13 +117,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt->close();
     $conn->close();
 
-    header("Location: index.php");
+    // Successful Submit
+    header("Location: index.php?papar=session");
     exit();
 
 } else {
 
     $conn->close();
 
-    header("Location: index.php?papar=session");
-exit();}
+    header("Location: index.php");
+    exit();
+}
 ?>
