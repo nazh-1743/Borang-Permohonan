@@ -30,7 +30,7 @@
  <div class="mb-3">
             <label class="form-label">Nama Penuh<span class="text-danger">*</span></label>
             <input type="text" name="nama" class="form-control" 
-            value="<?php echo htmlspecialchars($old['nama'] ?? $data['nama'] ?? ''); ?>">
+            value="">
 
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['nama'] ?? ''); ?>
@@ -40,7 +40,7 @@
  <div class="mb-3">
             <label class="form-label">No Matrik<span class="text-danger">*</span></label>
             <input type="text" name="matrik" class="form-control" 
-            value="<?php echo htmlspecialchars($old['matrik'] ?? $data['matrik'] ?? ''); ?>">
+            value="">
     
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['matrik'] ?? ''); ?>
@@ -50,7 +50,7 @@
 <div class="mb-3">
             <label class="form-label">Kelas<span class="text-danger">*</span></label>
             <input type="text" name="kelas" class="form-control" 
-            value="<?php echo htmlspecialchars($old['kelas'] ?? $data['kelas'] ?? ''); ?>">
+            value="">
 
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['kelas'] ?? ''); ?>
@@ -60,7 +60,7 @@
 <div class="mb-3">
             <label class="form-label">Email<span class="text-danger">*</span></label>
             <input type="email" name="email" class="form-control" 
-            value="<?php echo htmlspecialchars($old['email'] ?? $data['email'] ?? ''); ?>">
+            value="">
 
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['email'] ?? ''); ?>

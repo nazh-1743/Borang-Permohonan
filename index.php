@@ -33,11 +33,8 @@ if (isset($_GET['papar'])) {
     }
 }
 
-$old = $_SESSION['old'] ?? [];
-unset($_SESSION['old']);
-
-$errors = $_SESSION['errors'] ?? [];
-unset($_SESSION['errors']);
+$old = [];
+$errors = [];
 
 require 'borang.view.php';
 ?>
