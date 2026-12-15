@@ -39,7 +39,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
 
-   if (!empty($errors)) {
+  if (!empty($errors)) {
+
+    $_SESSION['errors'] = $errors;
+    $_SESSION['old'] = $_POST;
 
     $conn->close();
 
@@ -125,7 +128,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $conn->close();
 
-    header("Location: index.php");
-    exit();
-}
+    header("Location: index.php?papar=session");
+exit();}
 ?>
